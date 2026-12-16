@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIDEWRIGHT — The Harbor That Rearranges Itself</title>
+<meta name="description" content="A spot-the-difference game where THE TIDE attacks your plan: low water exposes the dock row for double points, high water drowns it and lights the lantern row. 12 named harbors, 8 kinds of forgery, 4 modes, 36 medals.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="masthead">
+    <div id="title-block">
+      <h1>TIDEWRIGHT</h1>
+      <p id="tagline">The harbor that rearranges itself — spot the forger's lies before <strong>THE TIDE</strong> takes the dock row.</p>
+    </div>
+    <div id="counter-block" aria-live="polite">
+      <div class="counter">
+        <span class="counter-num" id="found-count">0</span>
+        <span class="counter-label">LIES FOUND</span>
+      </div>
+      <div class="counter remaining">
+        <span class="counter-num" id="remaining-count">7</span>
+        <span class="counter-label">STILL AT LARGE</span>
+      </div>
+      <div class="counter">
+        <span class="counter-num" id="score-count">0</span>
+        <span class="counter-label">SCORE</span>
+      </div>
+      <div class="counter">
+        <span class="counter-num" id="clock-count">0:00</span>
+        <span class="counter-label" id="clock-label">ELAPSED</span>
+      </div>
+    </div>
+  </header>
+
+  <section id="tide-strip">
+    <div id="tide-gauge">
+      <span id="tide-phase">LOW TIDE</span>
+      <div id="tide-bar"><div id="tide-fill"></div></div>
+      <span id="tide-next">NEXT: RISING in 18s</span>
+    </div>
+    <div id="next-fix"><span class="fix-tag">NEXT-FIX</span><span id="next-fix-text">Dock row exposed — hunt low.</span></div>
+    <div id="chain-panel">
+      <span class="fix-tag chain-tag">CHAIN</span>
+      <span id="chain-pips"></span>
+      <span id="chain-mult">×1</span>
+    </div>
+  </section>
+
+  <main id="stage">
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag honest-tag">ORIGINAL</span><span class="panel-sub" id="harbor-name-left">Dawn Quay</span></figcaption>
+      <canvas id="panel-left" width="560" height="420"></canvas>
+    </figure>
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag forged-tag">FORGED COPY</span><span class="panel-sub" id="harbor-name-right">click a lie on either painting</span></figcaption>
+      <canvas id="panel-right" width="560" height="420"></canvas>
+    </figure>
+    <aside id="rail">
+      <div id="message" aria-live="polite">Compare the two paintings. Click every lie the forger planted.</div>
+      <div class="rail-row">
+        <button id="hint-btn" type="button">Lantern hint <span id="hint-count">(3)</span></button>
+        <button id="restart-btn" type="button">Repaint</button>
+        <button id="mute-btn" type="button">Sound: on</button>
+      </div>
+      <h2>Mode</h2>
+      <div id="mode-row" role="tablist">
+        <button type="button" data-mode="campaign" class="mode-btn active">Campaign</button>
+        <button type="button" data-mode="blitz" class="mode-btn">Blitz 90s</button>
+        <button type="button" data-mode="zen" class="mode-btn">Zen</button>
+        <button type="button" data-mode="daily" class="mode-btn">Daily</button>
+      </div>
+      <h2>Harbors <span id="medal-total"></span></h2>
+      <div id="harbor-grid"></div>
+      <h2>The forger's 8 lies</h2>
+      <ul id="lie-legend"></ul>
+      <p id="howto">Mouse: click a difference on either painting. Keyboard: arrows move the brass ring, Enter accuses, H spends a hint, R repaints, M mutes. Wrong clicks break your chain and splash the tide 3s closer to its shift.</p>
+    </aside>
+  </main>
+
+  <footer id="colophon">
+    <span>12 named harbors × 8 kinds of forgery × 4 modes × 36 medals</span>
+    <span>THE TIDE: low water pays double on the dock row, high water drowns it and lights the lantern row — reorder your hunt or lose finds to the flood.</span>
+  </footer>
+
+  <div id="overlay" hidden>
+    <div id="overlay-card">
+      <h2 id="overlay-title">Harbor cleared</h2>
+      <p id="overlay-body"></p>
+      <div id="overlay-medal"></div>
+      <div class="rail-row center">
+        <button id="overlay-next" type="button">Next harbor</button>
+        <button id="overlay-again" type="button">Repaint this one</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
