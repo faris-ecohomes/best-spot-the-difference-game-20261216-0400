@@ -125,7 +125,7 @@ function startRound(harborIndex, seedOverride) {
   els.overlay.hidden = true;
   els['harbor-name-left'].textContent = `${harbor.name} — ${harbor.epithet}`;
   els['harbor-name-right'].textContent =
-    `${state.lies.length} lies planted · ${mode.label} · click a lie on either painting`;
+    `${state.lies.length} lies planted · ${mode.label}`;
   setMessage(
     `<b>${harbor.name}.</b> ${state.lies.length} lies hide in the forged copy. ` +
       (mode.tide
@@ -513,12 +513,20 @@ function stageShot(kind) {
     state.tide.phaseIndex = 1; // RISING — flood coming for the dock row
     state.tide.elapsedInPhase = 3.2;
     preFind(3);
+    setMessage(
+      '<b>RISING.</b> Three lies caught, five still at large — and the flood ' +
+        'is coming for the dock row. Finish low finds now, or hunt lanterns at high water.',
+    );
   } else if (kind === 'high') {
     state.mode = 'campaign';
     startRound(5, hashSeed('tidewright-lantern')); // Lantern Row
     state.tide.phaseIndex = 2; // HIGH — dock submerged, lanterns glowing
     state.tide.elapsedInPhase = 4;
     preFind(2);
+    setMessage(
+      '<b>HIGH TIDE.</b> The dock row is under the flood — its lies wait. ' +
+        'The lantern row glows and pays double: hunt high until the water falls.',
+    );
   } else if (kind === 'zen') {
     state.mode = 'zen';
     document.querySelectorAll('.mode-btn').forEach((btn) => {
@@ -539,7 +547,16 @@ function stageShot(kind) {
 }
 
 function preFind(count) {
-  const order = [...state.lies].sort((a, b) => a.x - b.x);
+  // Spread the staged finds across bands and across the painting, the way a
+  // real mid-round board looks: one low, one high, one amid the sails.
+  const byBand = ['dock', 'lantern', 'sail', 'dock', 'lantern', 'sail'];
+  const order = [];
+  const pool = [...state.lies].sort((a, b) => a.x - b.x);
+  for (const band of byBand) {
+    const pick = pool.find((lie) => lie.band === band && !order.includes(lie));
+    if (pick) order.push(pick);
+  }
+  for (const lie of pool) if (!order.includes(lie)) order.push(lie);
   for (let i = 0; i < Math.min(count, order.length); i += 1) {
     const lie = order[i];
     lie.found = true;

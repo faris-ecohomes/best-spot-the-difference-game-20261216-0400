@@ -48,12 +48,12 @@ const BERTHS = {
     { kind: 'chimney', x: 0.93, y: 0.52 }, { kind: 'windmill', x: 0.42, y: 0.66 },
   ],
   dock: [
-    { kind: 'crate', x: 0.10, y: 0.86 }, { kind: 'barrel', x: 0.24, y: 0.88 },
-    { kind: 'cat', x: 0.38, y: 0.87 }, { kind: 'basket', x: 0.52, y: 0.88 },
-    { kind: 'buoy', x: 0.66, y: 0.86 }, { kind: 'rope', x: 0.78, y: 0.89 },
-    { kind: 'bucket', x: 0.89, y: 0.88 }, { kind: 'bollard', x: 0.17, y: 0.95 },
-    { kind: 'barrel', x: 0.45, y: 0.95 }, { kind: 'crate', x: 0.60, y: 0.95 },
-    { kind: 'bollard', x: 0.83, y: 0.95 }, { kind: 'bucket', x: 0.31, y: 0.95 },
+    { kind: 'crate', x: 0.10, y: 0.835 }, { kind: 'barrel', x: 0.24, y: 0.85 },
+    { kind: 'cat', x: 0.38, y: 0.845 }, { kind: 'basket', x: 0.52, y: 0.85 },
+    { kind: 'buoy', x: 0.66, y: 0.835 }, { kind: 'rope', x: 0.78, y: 0.855 },
+    { kind: 'bucket', x: 0.89, y: 0.85 }, { kind: 'bollard', x: 0.17, y: 0.925 },
+    { kind: 'barrel', x: 0.45, y: 0.925 }, { kind: 'crate', x: 0.60, y: 0.925 },
+    { kind: 'bollard', x: 0.83, y: 0.925 }, { kind: 'bucket', x: 0.31, y: 0.925 },
   ],
 };
 
@@ -66,6 +66,9 @@ export function propSupports(kind, forgeryKind) {
   if (forgeryKind === 'count') return COUNT_KINDS.has(kind);
   if (forgeryKind === 'pattern') return PATTERN_KINDS.has(kind);
   if (forgeryKind === 'flipped') return kind !== 'cloud' && kind !== 'lantern' && kind !== 'barrel';
+  // Clouds and gulls keep their honest colors; a purple cloud is a giveaway,
+  // not a lie worth hunting.
+  if (forgeryKind === 'recolored') return kind !== 'cloud' && kind !== 'gull';
   return true;
 }
 
@@ -162,8 +165,8 @@ function paintHillsAndTown(ctx, w, h, harbor, rng) {
   const shoreY = h * 0.70;
   let x = -w * 0.02;
   while (x < w * 1.02) {
-    const houseW = w * (0.07 + rng() * 0.05);
-    const houseH = h * (0.10 + rng() * 0.09);
+    const houseW = w * (0.055 + rng() * 0.04);
+    const houseH = h * (0.075 + rng() * 0.075);
     ctx.fillStyle = harbor.town;
     ctx.fillRect(x, shoreY - houseH, houseW, houseH);
     ctx.fillStyle = harbor.roof;

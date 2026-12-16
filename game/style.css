@@ -115,8 +115,8 @@ body {
 #chain-pips { font-size: 19px; letter-spacing: 3px; color: var(--brass); min-width: 92px; text-align: center; }
 #chain-mult { font-size: 24px; font-weight: bold; color: var(--brass-hot); }
 
-#stage { display: flex; gap: 16px; align-items: flex-start; }
-.panel-wrap { margin: 0; }
+#stage { display: flex; gap: 14px; align-items: flex-start; }
+.panel-wrap { margin: 0; flex: 1 1 0; min-width: 0; }
 .panel-wrap figcaption {
   display: flex;
   align-items: center;
@@ -124,6 +124,7 @@ body {
   margin-bottom: 7px;
 }
 .panel-tag {
+  white-space: nowrap;
   font-family: Verdana, sans-serif;
   font-size: 12px;
   font-weight: bold;
@@ -136,8 +137,10 @@ body {
 .panel-sub { color: var(--ink-dim); font-style: italic; font-size: 15px; }
 .panel-wrap canvas {
   display: block;
-  width: 560px;
-  height: 420px;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  aspect-ratio: 4 / 3;
   border-radius: 6px;
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 0 6px #2c2118, 0 0 0 8px rgba(232, 177, 58, 0.4);
   cursor: crosshair;
@@ -145,8 +148,8 @@ body {
 }
 
 #rail {
-  flex: 1;
-  min-width: 250px;
+  flex: 0 0 272px;
+  min-width: 0;
   background: linear-gradient(180deg, var(--panel-2), var(--panel));
   border: 1px solid var(--line);
   border-radius: 12px;
